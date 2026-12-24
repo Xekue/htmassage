@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Step 6c: the price list, used on the home page and on /prices.
+  priceList(groups) takes the List<PriceGroup> from MassageService.
+  #{${group.titleKey}} = translate the key that is stored in a variable.
+-->
+<div th:fragment="priceList(groups)" class="price-list">
+    <th:block th:each="group : ${groups}">
+        <h3 class="price-group-title" th:text="#{${group.titleKey}}">Масажи</h3>
+        <a class="price-row" th:each="row : ${group.rows}" th:href="@{'/massages#' + ${row.slug}}">
+            <span class="price-name" th:text="${row.name}">Класически масаж</span>
+            <span class="price-detail" th:text="${row.detail}">60 мин</span>
+            <span class="price-dots" aria-hidden="true"></span>
+            <span class="price-amount" th:text="${row.price}">€40</span>
+        </a>
+    </th:block>
+
+    <!-- Kinesitherapy has no fixed price, so it is not in the database -->
+    <h3 class="price-group-title" th:text="#{prices.group.kinesitherapy}">Кинезитерапия</h3>
+    <a class="price-row" th:href="@{/kinesitherapy}">
+        <span class="price-name" th:text="#{prices.kinesitherapy.name}">Кинезитерапия и рехабилитация</span>
+        <span class="price-detail"></span>
+        <span class="price-dots" aria-hidden="true"></span>
+        <span class="price-amount" th:text="#{prices.byArrangement}">по договаряне</span>
+    </a>
+</div>
+</body>
+</html>

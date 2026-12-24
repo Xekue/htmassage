@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Step 4: site header with the main menu.
+  Step 5: texts come from messages_*.properties with #{key}, plus a BG | EN switch.
+  Step 6: styled like the design. On tablets and phones the menu turns into ☰ (see site.css).
+          "Статии" was removed (articles dropped on 12 Dec), "Кинезитерапия" added.
+
+  header(active) takes the name of the current page, so its menu item is highlighted:
+  e.g. th:replace="~{fragments/header :: header('home')}"
+  @{/massages} builds the link; pages that don't exist yet return 404 until their step.
+-->
+<header th:fragment="header(active)" class="site-header">
+    <div class="container">
+        <a th:href="@{/}" class="logo">
+            <img th:src="@{/images/logo.png}" alt="">
+            Healing Touch
+        </a>
+
+        <!-- th:classappend adds the "active" class only to the current page's link -->
+        <nav class="main-nav" th:aria-label="#{menu.label}">
+            <a th:href="@{/}" th:classappend="${active == 'home'} ? 'active'" th:text="#{menu.home}">Начало</a>
+            <a th:href="@{/massages}" th:classappend="${active == 'massages'} ? 'active'" th:text="#{menu.massages}">Масажи</a>
+            <a th:href="@{/kinesitherapy}" th:classappend="${active == 'kinesitherapy'} ? 'active'" th:text="#{menu.kinesitherapy}">Кинезитерапия</a>
+            <a th:href="@{/prices}" th:classappend="${active == 'prices'} ? 'active'" th:text="#{menu.prices}">Цени</a>
+            <a th:href="@{/about}" th:classappend="${active == 'about'} ? 'active'" th:text="#{menu.about}">За мен</a>
+            <a th:href="@{/contact}" th:classappend="${active == 'contact'} ? 'active'" th:text="#{menu.contact}">Контакти</a>
+        </nav>
+
+        <!--
+          Language switch. "?lang=en" is a relative link: it keeps the current page
+          and only adds the parameter, so /prices becomes /prices?lang=en.
+          #locale is the visitor's current language; the active one gets the "active" class.
+        -->
+        <div class="lang-switch">
+            <a href="?lang=bg" th:classappend="${#locale.language == 'bg'} ? 'active'">BG</a>
+            <a href="?lang=en" th:classappend="${#locale.language == 'en'} ? 'active'">EN</a>
+        </div>
+
+        <a href="tel:+359882288221" class="btn btn-gold btn-small header-call" th:text="#{contact.call}">Обади се</a>
+
+        <!-- ☰ menu for tablets and phones: <details> opens/closes without JavaScript -->
+        <details class="menu-toggle">
+            <summary th:aria-label="#{menu.open}">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16"/>
+                </svg>
+            </summary>
+            <div class="menu-panel">
+                <a th:href="@{/}" th:text="#{menu.home}">Начало</a>
+                <a th:href="@{/massages}" th:text="#{menu.massages}">Масажи</a>
+                <a th:href="@{/kinesitherapy}" th:text="#{menu.kinesitherapy}">Кинезитерапия</a>
+                <a th:href="@{/prices}" th:text="#{menu.prices}">Цени</a>
+                <a th:href="@{/about}" th:text="#{menu.about}">За мен</a>
+                <a th:href="@{/contact}" th:text="#{menu.contact}">Контакти</a>
+                <a href="tel:+359882288221" class="btn btn-gold" th:text="#{contact.callNumber}">Обади се: 0882 288 221</a>
+            </div>
+        </details>
+    </div>
+</header>
+</body>
+</html>

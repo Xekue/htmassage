@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Step 6c: green "Ready for a massage?" band, shared by every page before the footer -->
+<section th:fragment="cta" class="cta-band">
+    <div class="container">
+        <div>
+            <h2 th:text="#{cta.title}">Готови за масаж у дома?</h2>
+            <p th:text="#{cta.text}">Обадете се или ми пишете – всеки ден 09:30 – 21:00.</p>
+        </div>
+        <div class="btn-row">
+            <a href="tel:+359882288221" class="btn btn-gold" th:text="#{contact.callNumber}">Обади се: 0882 288 221</a>
+            <a th:href="@{/contact}" class="btn btn-outline-light" th:text="#{cta.allContacts}">Всички контакти →</a>
+        </div>
+    </div>
+</section>
+</body>
+</html>

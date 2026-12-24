@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="bg" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<!-- Step 6c: /massages - every massage in detail, from the database (MassageService.getMassageDetails) -->
+<head th:replace="~{fragments/head :: head('massages')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header('massages')}"></header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow eyebrow-light">Healing Touch · <span th:text="#{common.ruse}">Русе</span></p>
+            <h1 th:text="#{menu.massages}">Масажи</h1>
+            <p class="page-lead" th:text="#{massages.lead}">...</p>
+            <p class="page-lead-small" th:utext="#{home.massages.intro}">...</p>
+            <!-- jump links to each massage below -->
+            <nav class="jump-links" th:aria-label="#{menu.massages}">
+                <a th:each="m : ${massages}" th:href="'#' + ${m.slug}" th:text="${m.name}">Класически масаж</a>
+            </nav>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container massage-rows">
+            <!-- iterStat.odd -> every second row has the photo on the right -->
+            <article class="massage-row" th:each="m, iterStat : ${massages}" th:id="${m.slug}"
+                     th:classappend="${iterStat.odd} ? '' : 'reverse'">
+                <div class="massage-row-photo">
+                    <img th:src="@{'/images/' + ${m.imageFile}}" th:alt="${m.name}" alt="" loading="lazy">
+                    <span class="price-badge" th:text="${m.priceLine}">60 мин · €40</span>
+                </div>
+                <div class="massage-row-text">
+                    <p class="massage-tagline" th:text="${m.tagline}">Класиката, която винаги помага.</p>
+                    <h2 th:text="${m.name}">Класически масаж</h2>
+
+                    <h3 class="label" th:text="#{massages.what}">Какво представлява</h3>
+                    <p th:text="${m.description}">...</p>
+
+                    <th:block th:unless="${#lists.isEmpty(m.benefits)}">
+                        <h3 class="label" th:text="#{massages.helps}">За какво помага</h3>
+                        <ul class="check-list">
+                            <li th:each="b : ${m.benefits}" th:text="${b}">...</li>
+                        </ul>
+                    </th:block>
+
+                    <div class="who-box">
+                        <h3 class="label" th:text="#{massages.who}">Подходящ за</h3>
+                        <p th:text="${m.whoFor}">...</p>
+                    </div>
+
+                    <!-- th:if: the warning is shown only when this massage has one -->
+                    <p class="warning-box" th:if="${m.note != null}" th:text="${m.note}">...</p>
+
+                    <p class="muted small" th:text="${m.optionsNote}">Предлага се в 60 / 90 / 120 мин.</p>
+
+                    <div class="btn-row">
+                        <a href="tel:+359882288221" class="btn btn-gold" th:text="#{contact.call}">Обади се</a>
+                        <a class="btn btn-outline-dark" target="_blank" rel="noopener"
+                           th:href="@{https://wa.me/359882288221(text=${#messages.msg('massage.ask.text', m.name)})}"
+                           th:text="#{massages.askWhatsapp}">Попитай в WhatsApp</a>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section th:replace="~{fragments/cta :: cta}"></section>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

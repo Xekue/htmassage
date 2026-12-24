@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bg" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Step 6c: /contact - all ways to reach me + the village checker.
+  The places come from ServiceAreaService; the live search is done in the browser
+  by /js/village-checker.js (no page reload, no server call).
+-->
+<head th:replace="~{fragments/head :: head('contact')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header('contact')}"></header>
+
+<main>
+    <section class="page-hero page-hero-contact">
+        <div class="container">
+            <p class="eyebrow eyebrow-light" th:text="#{menu.contact}">Контакти</p>
+            <h1 th:text="#{contact.title}">Свържете се с мен</h1>
+            <p class="page-lead" th:text="#{contact.lead}">...</p>
+            <p class="hours-pill"><span class="dot" aria-hidden="true"></span>
+                <span th:text="#{footer.hours} + ' · ' + #{footer.area}">Всеки ден 09:30 – 21:00 · Русе и околията</span></p>
+        </div>
+    </section>
+
+    <section class="section contact-section">
+        <div class="container contact-layout">
+            <!-- 6 ways to reach me -->
+            <div class="contact-list">
+                <a class="contact-row" href="tel:+359882288221">
+                    <span class="contact-icon icon-phone" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+                    </span>
+                    <span class="contact-text"><strong th:text="#{contact.phone}">Телефон</strong><span th:text="#{contact.phoneDisplay}">0882 288 221</span></span>
+                    <span class="contact-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="contact-row" href="https://wa.me/359882288221" target="_blank" rel="noopener">
+                    <span class="contact-icon icon-whatsapp" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8z"/></svg>
+                    </span>
+                    <span class="contact-text"><strong>WhatsApp</strong><span th:text="#{contact.whatsappText}">Пишете ми в WhatsApp</span></span>
+                    <span class="contact-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="contact-row" href="viber://chat?number=%2B359882288221">
+                    <span class="contact-icon icon-viber" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3C7 3 3 6.6 3 11c0 2.2 1 4.2 2.7 5.6L5 21l4.3-2.2c.9.2 1.8.3 2.7.3 5 0 9-3.6 9-8s-4-8-9-8z"/></svg>
+                    </span>
+                    <span class="contact-text"><strong>Viber</strong><span th:text="#{contact.viberText}">Пишете ми във Viber</span></span>
+                    <span class="contact-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="contact-row" href="https://m.me/HealingTouch101" target="_blank" rel="noopener">
+                    <span class="contact-icon icon-messenger" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-5 4V5a1 1 0 0 1 1-1z"/></svg>
+                    </span>
+                    <span class="contact-text"><strong>Messenger</strong><span th:text="#{contact.messengerText}">Съобщение във Facebook</span></span>
+                    <span class="contact-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="contact-row" href="https://www.facebook.com/HealingTouch101/" target="_blank" rel="noopener">
+                    <span class="contact-icon icon-facebook" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>
+                    </span>
+                    <span class="contact-text"><strong th:text="#{contact.facebook}">Facebook страница</strong><span th:text="#{contact.facebookText}">Healing Touch Русе</span></span>
+                    <span class="contact-arrow" aria-hidden="true">→</span>
+                </a>
+                <a class="contact-row" href="mailto:nuralyordanov@gmail.com">
+                    <span class="contact-icon icon-mail" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.5L4 7.3V17h16V7.3z"/></svg>
+                    </span>
+                    <span class="contact-text"><strong th:text="#{contact.email}">Имейл</strong><span>nuralyordanov@gmail.com</span></span>
+                    <span class="contact-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+
+            <!-- Village checker. data-* attributes give the script the texts in the right language. -->
+            <div class="village-box" id="village"
+                 th:attr="data-yes=#{contact.village.yes},data-no=#{contact.village.no}">
+                <h2 th:text="#{contact.village.title}">Идвате ли до моето населено място?</h2>
+                <p class="muted" th:text="#{contact.village.text}">...</p>
+                <label for="village-input" th:text="#{contact.village.label}">Напишете населеното място</label>
+                <input id="village-input" type="text" autocomplete="off" th:placeholder="#{contact.village.placeholder}">
+                <!-- aria-live: screen readers read the answer when it changes -->
+                <p class="village-result" id="village-result" aria-live="polite"></p>
+                <hr>
+                <p class="village-list-title" th:text="#{contact.village.list}">Населени места, където идвам:</p>
+                <ul class="place-chips">
+                    <li th:each="p : ${places}" th:text="${p.name(#locale)}"
+                        th:attr="data-bg=${p.nameBg()},data-en=${p.nameEn()}">Русе</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<script th:src="@{/js/village-checker.js}" defer></script>
+</body>
+</html>

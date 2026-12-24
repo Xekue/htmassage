@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<!-- th:lang sets <html lang="bg"> or <html lang="en"> for screen readers and Google -->
+<html lang="bg" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+
+<!-- Step 4: the page is assembled from shared fragments.
+     ~{file :: fragmentName} = "take this fragment from that file and put it here".
+     Step 5: the title is passed as a message key, so it is translated too.
+     Step 6a: the home page built from the design.
+     Step 6b: massage cards from the database.
+     Step 6c: kinesitherapy, prices and reviews - the whole page as in the design. -->
+<head th:replace="~{fragments/head :: head('home')}"></head>
+
+<body>
+<header th:replace="~{fragments/header :: header('home')}"></header>
+
+<main>
+    <!-- HERO: who, what, where + the two main buttons -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <!-- th:utext keeps the <span> inside the message (used to colour "Русе").
+                     Only use utext for texts YOU wrote in messages_*.properties, never for user input. -->
+                <h1 th:utext="#{home.hero.title}">Мобилен масаж и кинезитерапия в <span class="accent">Русе</span></h1>
+                <p class="hero-lead" th:text="#{home.hero.lead}">Идвам при вас – у дома, в хотела или в офиса.</p>
+                <div class="btn-row">
+                    <a href="tel:+359882288221" class="btn btn-gold" th:text="#{contact.callNumber}">Обади се: 0882 288 221</a>
+                    <a href="https://wa.me/359882288221" class="btn btn-outline-light" target="_blank" rel="noopener"
+                       th:text="#{home.hero.whatsapp}">Пиши в WhatsApp</a>
+                </div>
+                <p class="hero-hours" th:text="#{footer.hours}">Всеки ден 09:30 – 21:00</p>
+            </div>
+            <div class="hero-photo">
+                <img th:src="@{/images/hero.webp}" th:alt="#{home.hero.photoAlt}" alt="">
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS: 4 short facts -->
+    <section class="stats" th:aria-label="#{home.stats.label}">
+        <div class="stats-grid">
+            <div><div class="stat-big" th:text="#{home.stats.years}">8+</div>
+                <div class="stat-small" th:text="#{home.stats.yearsText}">години опит</div></div>
+            <div><div class="stat-big" th:text="#{home.stats.price}">от €25</div>
+                <div class="stat-small" th:text="#{home.stats.priceText}">транспорт в Русе включен</div></div>
+            <div><div class="stat-big" th:text="#{home.stats.days}">7 дни</div>
+                <div class="stat-small" th:text="#{home.stats.daysText}">в седмицата</div></div>
+            <div><div class="stat-big" th:text="#{home.stats.where}">При вас</div>
+                <div class="stat-small" th:text="#{home.stats.whereText}">у дома или в хотела</div></div>
+        </div>
+    </section>
+
+    <!-- MASSAGES: cards from the database (Step 6b). th:each repeats the card for every massage. -->
+    <section class="section" id="massages">
+        <div class="container">
+            <p class="eyebrow" th:text="#{menu.massages}">Масажи</p>
+            <h2 class="section-title" th:text="#{home.massages.title}">Изберете своя масаж</h2>
+            <p class="section-intro" th:utext="#{home.massages.intro}">Всички масажи са с ароматни масла ...</p>
+
+            <div class="massage-grid">
+                <article class="massage-card" th:each="m : ${massages}">
+                    <img th:src="@{'/images/' + ${m.imageFile}}" th:alt="${m.name}" alt="" loading="lazy">
+                    <div class="massage-card-body">
+                        <h3 th:text="${m.name}">Класически масаж</h3>
+                        <p class="massage-tagline" th:text="${m.tagline}">Класиката, която винаги помага.</p>
+                        <p th:text="${m.summary}">...</p>
+                        <p><strong th:text="#{massage.goodFor}">Подходящ при:</strong> <span th:text="${m.goodFor}">...</span></p>
+                        <p class="massage-options" th:text="${m.optionsNote}">Предлага се в 60 / 90 / 120 мин.</p>
+                        <div class="massage-price">
+                            <span th:text="${m.mainOptionLabel}">60 мин</span>
+                            <strong th:text="${m.priceText}">€40</strong>
+                        </div>
+                        <a class="link-arrow massage-more" th:href="@{'/massages#' + ${m.slug}}" th:text="#{massage.more}">Научи повече →</a>
+                        <!-- WhatsApp opens with a ready message that names this massage.
+                             #messages.msg(key, arg) fills {0} in the message with the massage name;
+                             Thymeleaf URL-encodes the text parameter for us. -->
+                        <a class="btn btn-outline-dark massage-ask" target="_blank" rel="noopener"
+                           th:href="@{https://wa.me/359882288221(text=${#messages.msg('massage.ask.text', m.name)})}"
+                           th:text="#{massage.ask}">Попитай за този масаж</a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- KINESITHERAPY teaser: details on /kinesitherapy -->
+    <section class="section section-white">
+        <div class="container split">
+            <div class="split-text">
+                <p class="eyebrow" th:text="#{menu.kinesitherapy}">Кинезитерапия</p>
+                <h2 class="section-title" th:text="#{home.kin.title}">Раздвижване и възстановяване – у дома</h2>
+                <p class="section-intro" th:text="#{home.kin.text}">...</p>
+                <!-- #numbers.sequence(1, 6) = 1, 2, ... 6; #{${'key' + i}} builds the message key -->
+                <ul class="check-list check-list-2col">
+                    <li th:each="i : ${#numbers.sequence(1, 6)}" th:text="#{${'home.kin.point' + i}}">...</li>
+                </ul>
+                <div class="mini-steps">
+                    <div th:each="i : ${#numbers.sequence(1, 3)}">
+                        <strong th:text="#{${'home.kin.step' + i}}">1. Оценка</strong>
+                        <span th:text="#{${'home.kin.step' + i + 'Text'}}">...</span>
+                    </div>
+                </div>
+                <div class="btn-row btn-row-center">
+                    <a th:href="@{/kinesitherapy}" class="btn btn-green" th:text="#{home.kin.more}">Научи повече</a>
+                    <span class="muted" th:text="#{kin.priceNote}">Цена – по договаряне, според състоянието</span>
+                </div>
+            </div>
+            <img class="split-photo" th:src="@{/images/kinesitherapy.webp}" th:alt="#{kin.photoAlt}" alt="" loading="lazy">
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS: 3 steps -->
+    <section class="section section-sand">
+        <div class="container center">
+            <p class="eyebrow" th:text="#{home.how.eyebrow}">Лесно е</p>
+            <h2 class="section-title" th:text="#{home.how.title}">Как работим</h2>
+            <div class="steps">
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <h3 th:text="#{home.how.step1}">Изберете масаж</h3>
+                    <p th:text="#{home.how.step1Text}">...</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <h3 th:text="#{home.how.step2}">Обадете се или пишете</h3>
+                    <p th:text="#{home.how.step2Text}">...</p>
+                </div>
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <h3 th:text="#{home.how.step3}">Идвам при вас</h3>
+                    <p th:text="#{home.how.step3Text}">...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICES: the same list as /prices, from the database -->
+    <section class="section">
+        <div class="container narrow">
+            <div class="center">
+                <p class="eyebrow" th:text="#{menu.prices}">Цени</p>
+                <h2 class="section-title" th:text="#{home.prices.title}">Ясни цени, без изненади</h2>
+            </div>
+            <div class="price-card">
+                <div th:replace="~{fragments/price-list :: priceList(${priceGroups})}"></div>
+            </div>
+            <div class="note-box">
+                <strong th:text="#{prices.transport}">Всички цени са с включен транспорт до дома ви в Русе</strong>
+                <p th:text="#{prices.note1}">Всички масажи са с ароматни масла.</p>
+                <p th:text="#{prices.note2}">Предлагат се и във варианти от 90 и 120 мин.</p>
+                <p><span th:text="#{prices.outsideRuse}">Извън Русе:</span>
+                    <a th:href="@{/contact#village}" th:text="#{prices.checkVillage}">проверете вашето село</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT TEASER: short intro, full story on /about -->
+    <section class="section section-white">
+        <div class="container about-teaser">
+            <img th:src="@{/images/portrait.webp}" th:alt="#{about.name}" alt="">
+            <div class="about-teaser-text">
+                <p class="eyebrow" th:text="#{menu.about}">За мен</p>
+                <h2 class="section-title" th:text="#{home.about.title}">Здравейте, аз съм Нурал</h2>
+                <p th:text="#{home.about.text}">...</p>
+                <ul class="check-list">
+                    <li th:text="#{home.about.point1}">...</li>
+                    <li th:text="#{home.about.point2}">...</li>
+                </ul>
+                <a th:href="@{/about}" class="link-arrow" th:text="#{home.about.more}">Повече за мен →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS: from the database. The rating is calculated (ReviewService), never typed by hand. -->
+    <section class="section section-sand" id="reviews">
+        <div class="container">
+            <p class="eyebrow" th:text="#{home.reviews.eyebrow}">Отзиви</p>
+            <h2 class="section-title" th:text="#{home.reviews.title}">Какво казват клиентите</h2>
+            <!-- {0} and {1} in the message are filled with the average and the count -->
+            <p class="rating" th:if="${rating.count() > 0}"
+               th:text="#{home.reviews.rating(${rating.formattedAverage()}, ${rating.count()})}">★ 5.0 · 6 отзива</p>
+
+            <div class="review-grid">
+                <figure class="review-card" th:each="r : ${reviews}">
+                    <!-- #strings.repeat('★', 5) = ★★★★★; aria-label tells screen readers the number -->
+                    <div class="review-stars" th:text="${#strings.repeat('★', r.stars)}"
+                         th:attr="aria-label=#{home.reviews.stars(${r.stars})}">★★★★★</div>
+                    <blockquote th:text="'„' + ${r.text} + '“'">„Отзив“</blockquote>
+                    <figcaption><strong th:text="${r.authorName}">Име</strong> · Google</figcaption>
+                </figure>
+            </div>
+
+            <div class="review-cta">
+                <img th:src="@{/images/qr-google-review.png}" th:alt="#{home.reviews.qrAlt}" alt="" width="96" height="96">
+                <p><span th:text="#{home.reviews.happy}">Бяхте доволни?</span>
+                    <a href="https://g.page/r/CZYLz-sgLxx_EBM/review" target="_blank" rel="noopener"
+                       th:text="#{home.reviews.leave}">Оставете отзив в Google</a></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION before the footer (shared fragment) -->
+    <section th:replace="~{fragments/cta :: cta}"></section>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

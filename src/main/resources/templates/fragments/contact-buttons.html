@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Step 4: the four ways a client can reach you. On phones each link opens the right app.
+  Step 5: "Call" is translated; WhatsApp / Viber / Messenger are brand names, same in every language.
+  In Step 6 this bar becomes sticky at the bottom of the screen on mobile.
+  In Step 16 the click counter is added to these buttons.
+-->
+<div th:fragment="contactButtons" class="contact-bar">
+    <!-- tel: opens the phone dialer -->
+    <a href="tel:+359882288221" class="btn btn-call" th:text="#{contact.call}">Обади се</a>
+
+    <!-- wa.me opens a WhatsApp chat (country code 359, no + and no leading 0) -->
+    <a href="https://wa.me/359882288221" class="btn btn-whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+
+    <!-- viber:// opens a Viber chat; %2B is the encoded "+" sign -->
+    <a href="viber://chat?number=%2B359882288221" class="btn btn-viber">Viber</a>
+
+    <!-- m.me opens Facebook Messenger with your page -->
+    <a href="https://m.me/HealingTouch101" class="btn btn-messenger" target="_blank" rel="noopener">Messenger</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bg" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Step 6c: /prices - the cherry-blossom price list (the only page with this theme).
+  The prices come from the database through MassageService.getPriceGroups,
+  so they always match the home page and the Massages page.
+-->
+<head th:replace="~{fragments/head :: head('prices')}"></head>
+<body class="theme-sakura">
+<header th:replace="~{fragments/header :: header('prices')}"></header>
+
+<main>
+    <section class="sakura-hero">
+        <!-- decorative branches: alt="" + aria-hidden so screen readers skip them -->
+        <img class="sakura-branch sakura-branch-left" th:src="@{/images/sakura-branch.svg}" alt="" aria-hidden="true">
+        <img class="sakura-branch sakura-branch-right" th:src="@{/images/sakura-branch.svg}" alt="" aria-hidden="true">
+        <!-- falling petals (hidden for visitors who turned off animations in their system) -->
+        <span class="petal" th:each="i : ${#numbers.sequence(1, 8)}" th:classappend="'petal-' + ${i}" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 20 20"><path d="M10 1 C16 5 17 13 10 19 C3 13 4 5 10 1 Z" fill="#F4BFCB"></path><path d="M10 1 L10 6" stroke="#E7A3B1" stroke-width="1"></path></svg>
+        </span>
+
+        <div class="container center sakura-hero-text">
+            <p class="eyebrow" th:text="#{prices.eyebrow}">Масажи и кинезитерапия · Русе</p>
+            <h1 th:text="#{prices.title}">Ценоразпис</h1>
+            <div class="sakura-divider" aria-hidden="true">
+                <span></span><img th:src="@{/images/sakura-blossom.svg}" alt=""><span></span>
+            </div>
+            <p class="page-lead" th:text="#{prices.lead}">Ясни цени, без изненади.</p>
+            <p class="pill-green" th:text="#{prices.transport}">Всички цени включват транспорт до дома ви в Русе</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container narrow">
+            <div class="price-card price-card-sakura">
+                <img class="sakura-corner" th:src="@{/images/sakura-branch.svg}" alt="" aria-hidden="true">
+                <div th:replace="~{fragments/price-list :: priceList(${priceGroups})}"></div>
+                <div class="price-notes">
+                    <p th:text="#{prices.note1}">Всички масажи са с ароматни масла.</p>
+                    <p th:text="#{prices.note2}">Предлагат се и във варианти от 90 и 120 мин.</p>
+                    <p th:text="#{prices.note3}">Кинезитерапия и рехабилитация – по договаряне.</p>
+                </div>
+            </div>
+
+            <div class="booking center">
+                <p class="eyebrow" th:text="#{prices.byPhone}">Със записване по телефон</p>
+                <p class="booking-name" th:text="#{about.name}">Нурал Йорданов</p>
+                <p class="muted" th:text="#{prices.role}">Кинезитерапевт</p>
+                <a class="booking-phone" href="tel:+359882288221" th:text="#{contact.phoneDisplay}">0882 288 221</a>
+                <div class="btn-row btn-row-center">
+                    <a href="tel:+359882288221" class="btn btn-gold" th:text="#{contact.call}">Обади се</a>
+                    <a href="https://wa.me/359882288221" class="btn btn-outline-dark" target="_blank" rel="noopener">WhatsApp</a>
+                    <a href="viber://chat?number=%2B359882288221" class="btn btn-outline-dark">Viber</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

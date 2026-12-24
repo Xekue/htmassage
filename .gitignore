@@ -31,3 +31,24 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Secrets - never upload these ###
+# Passwords and keys live in environment variables (DB_PASSWORD ...), not in files.
+# If you ever create a local settings file with secrets, use one of these names:
+.env
+.env.*
+*.env
+application-local.properties
+application-local.yml
+application-secret*.properties
+*.key
+*.pem
+*.p12
+*.jks
+
+### Logs and system files ###
+*.log
+logs/
+.DS_Store
+Thumbs.db
+desktop.ini

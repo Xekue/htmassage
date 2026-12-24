@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  Step 4: footer shown on every page.
+  Step 5: texts come from messages_*.properties.
+  Step 6: styled like the design, with the logo and the Facebook page.
+  The hours are in the message files for now; in Step 11 they come from application.properties
+  so the footer and the open/closed badge always show the same times.
+-->
+<footer th:fragment="footer" class="site-footer">
+    <div class="container">
+        <div class="footer-brand">
+            <img th:src="@{/images/logo.png}" alt="">
+            <div>
+                <strong>Healing Touch</strong>
+                <span th:text="#{footer.about}">Масажи и кинезитерапия · Русе</span>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <span th:text="#{footer.hours}">Всеки ден 09:30 – 21:00</span>
+            <span th:text="#{footer.area}">Русе и околията</span>
+            <a href="tel:+359882288221" th:text="#{contact.phoneDisplay}">0882 288 221</a>
+        </div>
+
+        <div class="footer-col">
+            <a href="https://www.facebook.com/HealingTouch101/" class="facebook-link" target="_blank" rel="noopener">
+                <span class="facebook-icon">
+                    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="currentColor" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/>
+                    </svg>
+                </span>
+                Facebook
+            </a>
+            <!-- #temporals is Thymeleaf's helper for java.time; this prints the current year -->
+            <span>© <span th:text="${#temporals.year(#temporals.createNow())}">2026</span> Healing Touch</span>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

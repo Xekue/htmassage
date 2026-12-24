@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!--
+  Step 4: shared <head> for every page.
+  Step 6: fonts (Raleway for headings, Inter for text) and the real stylesheet.
+  Step 7 (SEO): head(page) takes the page name, e.g. th:replace="~{fragments/head :: head('prices')}",
+  and builds everything Google and Facebook read from it:
+   - a unique <title> and description per page and language (seo.prices.title, seo.prices.description)
+   - canonical + hreflang links: "this page exists in Bulgarian at X and in English at Y"
+   - Open Graph tags: the preview (title, text, photo) when the link is shared on Facebook / Viber
+   - JSON-LD structured data: tells Google this is a local business in Ruse, with phone and hours
+  baseUrl and currentPath come from SeoModelAdvice (added to every page automatically).
+-->
+<head th:fragment="head(page)"
+      th:with="title=#{${'seo.' + page + '.title'}},
+               description=#{${'seo.' + page + '.description'}},
+               pageUrl=${baseUrl + currentPath},
+               enUrl=${baseUrl + currentPath + '?lang=en'}">
+    <meta charset="UTF-8">
+    <!-- makes the page fit phone screens instead of showing a zoomed-out desktop page -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">Healing Touch Русе</title>
+    <meta name="description" th:content="${description}">
+    <link rel="icon" type="image/png" th:href="@{/images/logo.png}">
+
+    <!--
+      Canonical = "the main address of this page" (so ?lang=bg and / are not counted as two pages).
+      hreflang = the same page in other languages. Bulgarian is the default (x-default).
+    -->
+    <link rel="canonical" th:href="${#locale.language == 'en'} ? ${enUrl} : ${pageUrl}">
+    <link rel="alternate" hreflang="bg" th:href="${pageUrl}">
+    <link rel="alternate" hreflang="en" th:href="${enUrl}">
+    <link rel="alternate" hreflang="x-default" th:href="${pageUrl}">
+
+    <!-- Open Graph: how the link looks when shared on Facebook, Messenger, Viber ... -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Healing Touch">
+    <meta property="og:title" th:content="${title}">
+    <meta property="og:description" th:content="${description}">
+    <meta property="og:url" th:content="${#locale.language == 'en'} ? ${enUrl} : ${pageUrl}">
+    <meta property="og:image" th:content="${baseUrl + '/images/hero.webp'}">
+    <meta property="og:locale" th:content="${#locale.language == 'en'} ? 'en_GB' : 'bg_BG'">
+
+    <!--
+      JSON-LD structured data for Google (schema.org).
+      th:inline="javascript" writes the Thymeleaf values as correctly quoted JSON strings:
+      /*[[${baseUrl}]]*/ is replaced by "http://..." and the sample text after it is removed.
+    -->
+    <script type="application/ld+json" th:inline="javascript">
+    {
+      "@context": "https://schema.org",
+      "@type": "HealthAndBeautyBusiness",
+      "name": "Healing Touch",
+      "description": /*[[#{seo.home.description}]]*/ "Mobile massage in Ruse",
+      "url": /*[[${baseUrl}]]*/ "http://localhost:8080",
+      "logo": /*[[${baseUrl + '/images/logo.png'}]]*/ "",
+      "image": /*[[${baseUrl + '/images/hero.webp'}]]*/ "",
+      "telephone": "+359882288221",
+      "email": "nuralyordanov@gmail.com",
+      "priceRange": "€25–€65",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Русе",
+        "addressCountry": "BG"
+      },
+      "areaServed": { "@type": "City", "name": "Русе" },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "09:30",
+        "closes": "21:00"
+      },
+      "founder": { "@type": "Person", "name": "Нурал Йорданов", "jobTitle": /*[[#{about.role}]]*/ "" },
+      "sameAs": ["https://www.facebook.com/HealingTouch101/"]
+    }
+    </script>
+
+    <!-- Google Fonts: preconnect makes them load faster. Playfair Display is only used on /prices. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Raleway:wght@600;700;800&display=swap">
+
+    <!-- @{...} builds the URL relative to the app -->
+    <link rel="stylesheet" th:href="@{/css/site.css}">
+</head>
+</html>

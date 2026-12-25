@@ -1,0 +1,316 @@
+# =====================================================================
+# Healing Touch – massages and prices
+# Edit this file on GitHub (pencil icon) and click "Commit changes".
+# The site is rebuilt and published automatically in about 2-3 minutes.
+#
+# - The order here is the order on the site.
+# - Prices are whole euros. Each line under "options" is one price.
+#   Add a 90 min price like this:
+#       - minutes: 90
+#         price: 55
+# - "bg" = Bulgarian text, "en" = English text. Keep the quotes "..." around texts.
+# - To hide a massage without deleting it, add:  active: false
+# =====================================================================
+
+- slug: classic                 # used in links: /massages#classic
+  image: massage-classic.webp
+  category: MASSAGE           # MASSAGE or ANTI_CELLULITE (group on the price list)
+  name:
+    bg: "Класически масаж"
+    en: "Classic massage"
+  tagline:
+    bg: "Класиката, която винаги помага."
+    en: "The classic that always helps."
+  summary:
+    bg: "Масаж на цялото тяло с класически техники – поглаждане, разтриване и месене. Отпуска мускулите и подобрява кръвообращението."
+    en: "A full-body massage with classic techniques – stroking, rubbing and kneading. Relaxes the muscles and improves circulation."
+  goodFor:
+    bg: "умора, напрежение, редовна грижа за тялото."
+    en: "tiredness, tension, regular care for your body."
+  description:
+    bg: "Масаж на цялото тяло с класически техники – поглаждане, разтриване, месене и вибрации. Натискът е умерен, а темпото се съобразява с вас."
+    en: "A full-body massage with classic techniques – stroking, rubbing, kneading and vibration. Moderate pressure, at a pace that suits you."
+  benefits:
+    bg:
+      - "Отпуска напрегнатите мускули"
+      - "Подобрява кръвообращението"
+      - "Намалява умората и стреса"
+    en:
+      - "Relaxes tense muscles"
+      - "Improves circulation"
+      - "Reduces fatigue and stress"
+  whoFor:
+    bg: "Всеки, който иска редовна грижа за тялото – включително за първи масаж."
+    en: "Anyone who wants regular care for their body – including first-timers."
+  optionsNote:
+    bg: "Предлага се в 60 / 90 / 120 мин."
+    en: "Available in 60 / 90 / 120 min."
+  options:
+    - minutes: 60
+      price: 40
+
+- slug: relaxing                 # used in links: /massages#relaxing
+  image: massage-relaxing.webp
+  category: MASSAGE           # MASSAGE or ANTI_CELLULITE (group on the price list)
+  name:
+    bg: "Релаксиращ масаж"
+    en: "Relaxing massage"
+  tagline:
+    bg: "Спокойствие за тялото и ума."
+    en: "Calm for body and mind."
+  summary:
+    bg: "Бавни, плавни движения и ароматни масла. Намалява стреса и помага за по-добър сън."
+    en: "Slow, flowing strokes and aromatic oils. Reduces stress and helps you sleep better."
+  goodFor:
+    bg: "стрес, безсъние, първи масаж."
+    en: "stress, poor sleep, a first massage."
+  description:
+    bg: "Бавни, плавни движения с лек натиск и ароматни масла. Целта е пълно отпускане на тялото и ума."
+    en: "Slow, flowing strokes with light pressure and aromatic oils, aimed at deep relaxation of body and mind."
+  benefits:
+    bg:
+      - "Успокоява нервната система"
+      - "Помага за по-добър сън"
+      - "Сваля напрежението от ежедневието"
+    en:
+      - "Calms the nervous system"
+      - "Supports better sleep"
+      - "Eases everyday tension"
+  whoFor:
+    bg: "При стрес, умора и безсъние – или просто когато имате нужда от почивка."
+    en: "For stress, tiredness and poor sleep – or simply when you need a break."
+  optionsNote:
+    bg: "Предлага се в 60 / 90 / 120 мин."
+    en: "Available in 60 / 90 / 120 min."
+  options:
+    - minutes: 60
+      price: 40
+
+- slug: sports                 # used in links: /massages#sports
+  image: massage-sports.webp
+  category: MASSAGE           # MASSAGE or ANTI_CELLULITE (group on the price list)
+  name:
+    bg: "Спортен масаж"
+    en: "Sports massage"
+  tagline:
+    bg: "За тяло в движение."
+    en: "For a body in motion."
+  summary:
+    bg: "По-интензивни техники и разтягане преди или след натоварване. Ускорява възстановяването на мускулите."
+    en: "More intensive techniques and stretching before or after exercise. Speeds up muscle recovery."
+  goodFor:
+    bg: "тренировки, състезания, мускулна треска."
+    en: "training, competitions, sore muscles."
+  description:
+    bg: "По-интензивен масаж с акцент върху натоварените мускули, съчетан с разтягане. Прави се преди или след тренировка и състезание."
+    en: "A more intensive massage focused on worked muscles, combined with stretching – before or after training and competition."
+  benefits:
+    bg:
+      - "Ускорява възстановяването"
+      - "Намалява мускулната треска"
+      - "Подобрява подвижността"
+    en:
+      - "Speeds up recovery"
+      - "Reduces muscle soreness"
+      - "Improves mobility"
+  whoFor:
+    bg: "Спортуващи – любители и професионалисти, и хора с физически труд."
+    en: "Active people – amateur and professional athletes, and anyone with a physical job."
+  optionsNote:
+    bg: "Предлага се в 50 / 90 / 120 мин."
+    en: "Available in 50 / 90 / 120 min."
+  options:
+    - minutes: 50
+      price: 45
+
+- slug: therapeutic                 # used in links: /massages#therapeutic
+  image: massage-therapeutic.webp
+  category: MASSAGE           # MASSAGE or ANTI_CELLULITE (group on the price list)
+  name:
+    bg: "Лечебен масаж"
+    en: "Therapeutic massage"
+  tagline:
+    bg: "Дълбоко възстановяващ."
+    en: "Deeply restorative."
+  summary:
+    bg: "Насочен към конкретен проблем, с подхода на кинезитерапевт. Работя върху болезнените зони според състоянието ви."
+    en: "Aimed at a specific problem, with a physiotherapist's approach. I work on the painful areas based on your condition."
+  goodFor:
+    bg: "болки в кръста, врата и раменете, схващания."
+    en: "lower back, neck and shoulder pain, stiffness."
+  description:
+    bg: "Масаж, насочен към конкретен проблем. Като кинезитерапевт първо преценявам състоянието ви и работя точно върху болезнените зони."
+    en: "A massage aimed at a specific problem. As a physiotherapist I first assess your condition, then work precisely on the painful areas."
+  benefits:
+    bg:
+      - "Облекчава болки в кръста, врата и раменете"
+      - "Освобождава схващания и напрежение"
+      - "Подпомага възстановяването след травми"
+    en:
+      - "Relieves lower back, neck and shoulder pain"
+      - "Releases stiffness and tension"
+      - "Supports recovery after injuries"
+  whoFor:
+    bg: "При остри и хронични болки и мускулни схващания."
+    en: "Acute and chronic pain, and muscle stiffness."
+  note:
+    bg: "При скорошна травма или заболяване първо се обадете, за да преценим дали масажът е подходящ."
+    en: "With a recent injury or illness, please call first so we can check that massage is suitable."
+  optionsNote:
+    bg: "Предлага се в 60 / 90 / 120 мин."
+    en: "Available in 60 / 90 / 120 min."
+  options:
+    - minutes: 60
+      price: 45
+
+- slug: deep-tissue                 # used in links: /massages#deep-tissue
+  image: massage-deep-tissue.webp
+  category: MASSAGE           # MASSAGE or ANTI_CELLULITE (group on the price list)
+  name:
+    bg: "Дълбокотъканен масаж"
+    en: "Deep tissue massage"
+  tagline:
+    bg: "Там, където напрежението е най-дълбоко."
+    en: "Where the tension runs deepest."
+  summary:
+    bg: "Бавен, силен натиск върху дълбоките мускулни слоеве. Освобождава хронично напрежение и „възли“."
+    en: "Slow, firm pressure on the deeper muscle layers. Releases chronic tension and knots."
+  goodFor:
+    bg: "хронично напрежение, заседнала работа."
+    en: "chronic tension, desk work."
+  description:
+    bg: "Бавни движения със силен, дълбок натиск, които достигат до по-дълбоките мускулни слоеве и съединителната тъкан."
+    en: "Slow strokes with firm, deep pressure that reach the deeper muscle layers and connective tissue."
+  benefits:
+    bg:
+      - "Освобождава хронично напрежение и „възли“"
+      - "Подобрява подвижността"
+      - "Облекчава болки от дълго седене"
+    en:
+      - "Releases chronic tension and knots"
+      - "Improves mobility"
+      - "Eases pain from long hours of sitting"
+  whoFor:
+    bg: "При хронично напрежение и заседнала работа. Не е подходящ за първи масаж – натискът е силен."
+    en: "Chronic tension and desk work. Not ideal as a first massage – the pressure is strong."
+  optionsNote:
+    bg: "Предлага се в 50 / 90 / 120 мин."
+    en: "Available in 50 / 90 / 120 min."
+  options:
+    - minutes: 50
+      price: 45
+
+- slug: healing-touch                 # used in links: /massages#healing-touch
+  image: massage-healing-touch.webp
+  category: MASSAGE           # MASSAGE or ANTI_CELLULITE (group on the price list)
+  name:
+    bg: "Healing Touch масаж"
+    en: "Healing Touch massage"
+  tagline:
+    bg: "Пълно отпускане."
+    en: "Complete relaxation."
+  summary:
+    bg: "Най-пълното преживяване – масаж на цялото тяло, съобразен с вашите нужди, без да бързаме."
+    en: "The most complete experience – a full-body massage tailored to your needs, with no rush."
+  goodFor:
+    bg: "когато искате истинска почивка."
+    en: "when you want a real break."
+  description:
+    bg: "Моят най-пълен масаж – 90 минути за цялото тяло, в които съчетавам техниките според това, от което имате нужда в момента."
+    en: "My most complete massage – 90 minutes for the whole body, combining techniques based on what you need right now."
+  benefits:
+    bg:
+      - "Пълно отпускане на цялото тяло"
+      - "Внимание и към проблемните зони"
+      - "Време само за вас, без да бързаме"
+    en:
+      - "Full-body relaxation"
+      - "Attention to problem areas too"
+      - "Unhurried time just for you"
+  whoFor:
+    bg: "Когато искате истинска почивка – или подарък за някого."
+    en: "When you want a real break – or a gift for someone."
+  optionsNote:
+    bg: "Предлага се в 90 / 120 мин."
+    en: "Available in 90 / 120 min."
+  options:
+    - minutes: 90
+      price: 65
+
+- slug: partial                 # used in links: /massages#partial
+  image: massage-partial.webp
+  category: MASSAGE           # MASSAGE or ANTI_CELLULITE (group on the price list)
+  name:
+    bg: "Частичен масаж"
+    en: "Partial massage"
+  tagline:
+    bg: "Бързо облекчение."
+    en: "Quick relief."
+  summary:
+    bg: "Масаж на една зона – гръб, врат и рамене или крака."
+    en: "A massage of one area – back, neck and shoulders, or legs."
+  goodFor:
+    bg: "една проблемна зона, малко свободно време."
+    en: "one problem area, little free time."
+  description:
+    bg: "Масаж на една зона – гръб, врат и рамене или крака."
+    en: "A massage of one area – back, neck and shoulders, or legs."
+  benefits:
+    bg:
+      - "Бързо облекчение на напрегната зона"
+      - "Удобен в натоварен ден"
+    en:
+      - "Quick relief for a tense area"
+      - "Fits into a busy day"
+  whoFor:
+    bg: "Когато ви притеснява една зона или имате малко свободно време."
+    en: "When one area bothers you, or you are short on time."
+  optionsNote:
+    bg: "Продължителност 30 мин."
+    en: "Duration 30 min."
+  options:
+    - minutes: 30
+      price: 25
+
+- slug: anti-cellulite                 # used in links: /massages#anti-cellulite
+  image: massage-anti-cellulite.webp
+  category: ANTI_CELLULITE           # MASSAGE or ANTI_CELLULITE (group on the price list)
+  name:
+    bg: "Антицелулитен масаж"
+    en: "Anti-cellulite massage"
+  tagline:
+    bg: "За по-стегната кожа."
+    en: "For firmer skin."
+  summary:
+    bg: "Интензивен масаж на проблемните зони, който подобрява кръвообращението и тонуса на кожата."
+    en: "An intensive massage of the problem areas that improves circulation and skin tone."
+  goodFor:
+    bg: "целулит, задържане на течности."
+    en: "cellulite, fluid retention."
+  description:
+    bg: "Интензивни техники върху проблемните зони, които подобряват кръвообращението и оттока на течности."
+    en: "Intensive techniques on problem areas that boost circulation and fluid drainage."
+  benefits:
+    bg:
+      - "Подобрява тонуса на кожата"
+      - "Намалява задържането на течности"
+      - "Най-добър ефект при курс от няколко процедури"
+    en:
+      - "Improves skin tone"
+      - "Reduces fluid retention"
+      - "Best results as a course of several sessions"
+  whoFor:
+    bg: "При целулит и задържане на течности."
+    en: "Cellulite and fluid retention."
+  optionsNote:
+    bg: "Две зони за избор: крака или крака + гръб."
+    en: "Two options: legs, or legs + back."
+  options:
+    - label:
+        bg: "крака"
+        en: "legs"
+      price: 35
+    - label:
+        bg: "крака + гръб"
+        en: "legs + back"
+      price: 40

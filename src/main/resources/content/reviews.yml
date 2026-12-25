@@ -1,0 +1,37 @@
+# =====================================================================
+# Healing Touch – client reviews
+# Add a new review at the END of the list and click "Commit changes".
+# The site and the average rating update automatically in about 2-3 minutes.
+#
+#   - author: Мария П.        # first name + initial, as on Google
+#     stars: 5                # 1 to 5
+#     text: "Отзивът, точно както е написан."
+#
+# - Star-only ratings (no text): leave text empty  ->  text: ""
+#   They count in the average rating but are not shown as cards.
+# - To hide a review but keep it in the average, add:  visible: false
+# =====================================================================
+
+- author: Виктория Д.
+  stars: 5
+  text: "За първи път ми се случи да не ходя на масаж, а масажът да дойде при мен. Страхотен кинезитерапевт, изслуша всичките ми проблеми и подходи с внимание към нуждите ми, препоръчвам с две ръце"
+
+- author: Боряна Г.
+  stars: 5
+  text: "Професионалист на ниво. С индивидуален подход според проблема и съответно страхотен резултат. Силно препоръчвам"
+
+- author: Tom B.
+  stars: 5
+  text: "Great massage and very convenient that Nural comes at home with good gear. Great guy as well. Definitely recommend him"
+
+- author: Павел К.
+  stars: 5
+  text: "Добър масажист, с опит и образование в сферата. Удобно предлага масаж в дома на клиента, масажното легло е комфортно. Многообразие от видове масажи. Препоръчвам"
+
+- author: Елис М.
+  stars: 5
+  text: "Много удобна услуга за Русе, Кинезитерапевта беше много внимателен и учтив. Препоръчвам!"
+
+- author: Havva K.
+  stars: 5
+  text: "In Bulgaria the best massage ever!! My husband and I, love this massage. He is good trained and professional we love it. We recommend Just enjoy the professional massage."

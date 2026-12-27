@@ -5,13 +5,13 @@ import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 /**
  * Step 7 (SEO): the two files search engines look for first.
  *
- *   /robots.txt  - "you may read everything except /admin; the map of the site is here"
+ *   /robots.txt  - "you may read everything; the map of the site is here"
  *   /sitemap.xml - the list of all public pages, each in Bulgarian and English
+ *
+ * Step 9: English pages now have their own addresses (/en/...), taken from LanguagePaths.
  *
  * @RestController: the method's return value IS the response body (plain text / XML),
  * not the name of a Thymeleaf template.
@@ -19,10 +19,6 @@ import java.util.List;
  */
 @RestController
 public class SeoController {
-
-    /** Every public page. Add a new page here when you create one. */
-    private static final List<String> PAGES = List.of(
-            "/", "/massages", "/kinesitherapy", "/prices", "/about", "/contact");
 
     private final String baseUrl;
 
@@ -34,8 +30,7 @@ public class SeoController {
     public String robots() {
         return """
                 User-agent: *
-                Disallow: /admin
-                Disallow: /login
+                Allow: /
 
                 Sitemap: %s/sitemap.xml
                 """.formatted(baseUrl);
@@ -50,23 +45,18 @@ public class SeoController {
                         xmlns:xhtml="http://www.w3.org/1999/xhtml">
                 """);
 
-        for (String page : PAGES) {
+        for (String page : LanguagePaths.PAGES) {
             String bg = baseUrl + page;
-            String en = bg + "?lang=en";
+            String en = baseUrl + LanguagePaths.toEnglish(page);
             // each language version is listed, and each one points to the other (hreflang)
-            for (String loc : List.of(bg, en)) {
+            for (String loc : new String[] {bg, en}) {
                 xml.append("  <url>\n")
-                   .append("    <loc>").append(escape(loc)).append("</loc>\n")
-                   .append("    <xhtml:link rel=\"alternate\" hreflang=\"bg\" href=\"").append(escape(bg)).append("\"/>\n")
-                   .append("    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"").append(escape(en)).append("\"/>\n")
+                   .append("    <loc>").append(loc).append("</loc>\n")
+                   .append("    <xhtml:link rel=\"alternate\" hreflang=\"bg\" href=\"").append(bg).append("\"/>\n")
+                   .append("    <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"").append(en).append("\"/>\n")
                    .append("  </url>\n");
             }
         }
         return xml.append("</urlset>\n").toString();
-    }
-
-    /** In XML, "&" must be written as "&amp;" */
-    private static String escape(String url) {
-        return url.replace("&", "&amp;");
     }
 }

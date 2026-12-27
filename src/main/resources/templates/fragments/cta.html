@@ -10,7 +10,7 @@
         </div>
         <div class="btn-row">
             <a href="tel:+359882288221" class="btn btn-gold" th:text="#{contact.callNumber}">Обади се: 0882 288 221</a>
-            <a th:href="@{/contact}" class="btn btn-outline-light" th:text="#{cta.allContacts}">Всички контакти →</a>
+            <a th:href="@{${lp} + '/contact'}" class="btn btn-outline-light" th:text="#{cta.allContacts}">Всички контакти →</a>
         </div>
     </div>
 </section>

@@ -2,14 +2,19 @@ package io.github.xekue.htmassage.web;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
+import java.util.Locale;
+
 /**
- * Step 7 (SEO): adds two values to the Model of EVERY page, so the shared head fragment
- * can build full addresses for Google (canonical, hreflang, Open Graph):
- *   baseUrl     -> "https://healingtouch.bg" (from application.properties)
- *   currentPath -> "/prices"
+ * Step 7 (SEO) + Step 9 (language in the address): adds these values to the Model of EVERY page.
+ *
+ *   baseUrl -> "https://healingtouch.bg"     (from application.properties)
+ *   lp      -> "" or "/en"                    language prefix for links: @{${lp} + '/prices'}
+ *   bgPath  -> "/prices"                      this page in Bulgarian   (BG link, hreflang)
+ *   enPath  -> "/en/prices"                   this page in English     (EN link, hreflang)
  *
  * @ControllerAdvice = "code that applies to all controllers".
  * @ModelAttribute methods inside it run before every controller method.
@@ -21,15 +26,13 @@ public class SeoModelAdvice {
     @Value("${app.base-url:http://localhost:8080}")
     private String baseUrl;
 
-    @ModelAttribute("baseUrl")
-    public String baseUrl() {
-        // no "/" at the end, so baseUrl + "/prices" never becomes "//prices"
-        return baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
-    }
-
-    /** The path without ?lang=... (Thymeleaf 3.1 no longer gives templates direct access to the request) */
-    @ModelAttribute("currentPath")
-    public String currentPath(HttpServletRequest request) {
-        return request.getRequestURI();
+    @ModelAttribute
+    public void addPageAddresses(Model model, HttpServletRequest request, Locale locale) {
+        String path = request.getRequestURI();
+        // no "/" at the end of baseUrl, so baseUrl + "/prices" never becomes "//prices"
+        model.addAttribute("baseUrl", baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl);
+        model.addAttribute("lp", LanguagePaths.prefix(locale));
+        model.addAttribute("bgPath", LanguagePaths.toBulgarian(path));
+        model.addAttribute("enPath", LanguagePaths.toEnglish(path));
     }
 }

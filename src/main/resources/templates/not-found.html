@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Step 9: the "page not found" page. The web host shows it for any address that does not exist
+  (ErrorDocument 404 in .htaccess, written by StaticSiteExporter). The text is in both languages,
+  because the host cannot know which language the visitor wanted.
+-->
+<head th:replace="~{fragments/head :: head('notFound')}"></head>
+<body>
+<header th:replace="~{fragments/header :: header('none')}"></header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow eyebrow-light">404</p>
+            <h1>Страницата не е намерена</h1>
+            <p class="page-lead">Тази страница не съществува или е преместена.</p>
+            <p class="page-lead-small" lang="en">Page not found – this page does not exist or has moved.</p>
+            <div class="btn-row" style="margin-top: 24px">
+                <a href="/" class="btn btn-gold">Към началната страница</a>
+                <a href="/en/" class="btn btn-outline-light" lang="en">Go to the home page</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+</body>
+</html>

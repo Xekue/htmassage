@@ -13,6 +13,7 @@ import java.util.Locale;
  * Step 5: the tagline moved to messages_*.properties, so it is translated automatically.
  * Step 6b: the massage cards come from the database through MassageService.
  * Step 6c: + the price list and the reviews with the floating rating.
+ * Step 9: also answers on /en/ for the English home page.
  *
  * Request flow for GET /:
  *   Browser -> Security filter chain (/ is public) -> DispatcherServlet
@@ -31,10 +32,10 @@ public class HomeController {
     }
 
     /**
-     * Locale is filled in by Spring from the LocaleResolver (Step 5):
-     * "bg" by default, "en" after the visitor clicks EN.
+     * Locale is filled in by Spring from the LocaleResolver:
+     * "bg" for /, "en" for /en/ (Step 9).
      */
-    @GetMapping("/")
+    @GetMapping({"/", "/en", "/en/"})
     public String home(Model model, Locale locale) {
         model.addAttribute("massages", massageService.getMassageCards(locale));
         model.addAttribute("priceGroups", massageService.getPriceGroups(locale));

@@ -1,0 +1,71 @@
+# Step 11: build the website and publish it - automatically on every commit to master.
+#
+#   1. GitHub starts a fresh Linux machine and downloads the code
+#   2. installs Java 21, builds the app and runs the tests
+#   3. starts the app with the "export" profile -> the whole site is saved as HTML in target/site
+#   4. keeps that folder as a download ("site" under the run, in the Actions tab)
+#   5. uploads it to the web host by FTP - only once the FTP secrets are set
+#
+# Settings (repository Settings -> Secrets and variables -> Actions):
+#   Secrets:    FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (never written in this file)
+#   Variables:  SITE_URL    e.g. https://healingtouch.bg (used in Google links and the sitemap)
+#               FTP_DIR     folder on the server, e.g. public_html/   (optional, default ./)
+
+name: Build and deploy the website
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:          # also adds a "Run workflow" button in the Actions tab
+
+concurrency:                  # if you commit twice quickly, the older run is cancelled
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FTP_SERVER: ${{ secrets.FTP_SERVER }}   # only used to check if the hosting is set up yet
+
+    steps:
+      - name: Download the code
+        uses: actions/checkout@v4
+
+      - name: Install Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build the app and run the tests
+        run: |
+          chmod +x mvnw
+          ./mvnw -B package
+
+      - name: Export the site as HTML
+        run: >
+          java -jar target/htmassage-0.0.1-SNAPSHOT.jar
+          --spring.profiles.active=export
+          --app.base-url=${{ vars.SITE_URL || 'http://localhost:8080' }}
+
+      - name: Keep the exported site as a download
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: target/site/
+          include-hidden-files: true     # keep .htaccess
+          retention-days: 14
+
+      - name: Upload to the web host (FTP)
+        if: ${{ env.FTP_SERVER != '' }}  # skipped until the hosting is ready
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./target/site/
+          server-dir: ${{ vars.FTP_DIR || './' }}

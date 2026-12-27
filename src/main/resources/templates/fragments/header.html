@@ -9,33 +9,33 @@
 
   header(active) takes the name of the current page, so its menu item is highlighted:
   e.g. th:replace="~{fragments/header :: header('home')}"
-  @{/massages} builds the link; pages that don't exist yet return 404 until their step.
+  Step 9: every link starts with ${lp} ("" or "/en"), so English pages link to English pages.
 -->
 <header th:fragment="header(active)" class="site-header">
     <div class="container">
-        <a th:href="@{/}" class="logo">
+        <a th:href="@{${lp} + '/'}" class="logo">
             <img th:src="@{/images/logo.png}" alt="">
             Healing Touch
         </a>
 
         <!-- th:classappend adds the "active" class only to the current page's link -->
         <nav class="main-nav" th:aria-label="#{menu.label}">
-            <a th:href="@{/}" th:classappend="${active == 'home'} ? 'active'" th:text="#{menu.home}">Начало</a>
-            <a th:href="@{/massages}" th:classappend="${active == 'massages'} ? 'active'" th:text="#{menu.massages}">Масажи</a>
-            <a th:href="@{/kinesitherapy}" th:classappend="${active == 'kinesitherapy'} ? 'active'" th:text="#{menu.kinesitherapy}">Кинезитерапия</a>
-            <a th:href="@{/prices}" th:classappend="${active == 'prices'} ? 'active'" th:text="#{menu.prices}">Цени</a>
-            <a th:href="@{/about}" th:classappend="${active == 'about'} ? 'active'" th:text="#{menu.about}">За мен</a>
-            <a th:href="@{/contact}" th:classappend="${active == 'contact'} ? 'active'" th:text="#{menu.contact}">Контакти</a>
+            <a th:href="@{${lp} + '/'}" th:classappend="${active == 'home'} ? 'active'" th:text="#{menu.home}">Начало</a>
+            <a th:href="@{${lp} + '/massages'}" th:classappend="${active == 'massages'} ? 'active'" th:text="#{menu.massages}">Масажи</a>
+            <a th:href="@{${lp} + '/kinesitherapy'}" th:classappend="${active == 'kinesitherapy'} ? 'active'" th:text="#{menu.kinesitherapy}">Кинезитерапия</a>
+            <a th:href="@{${lp} + '/prices'}" th:classappend="${active == 'prices'} ? 'active'" th:text="#{menu.prices}">Цени</a>
+            <a th:href="@{${lp} + '/about'}" th:classappend="${active == 'about'} ? 'active'" th:text="#{menu.about}">За мен</a>
+            <a th:href="@{${lp} + '/contact'}" th:classappend="${active == 'contact'} ? 'active'" th:text="#{menu.contact}">Контакти</a>
         </nav>
 
         <!--
-          Language switch. "?lang=en" is a relative link: it keeps the current page
-          and only adds the parameter, so /prices becomes /prices?lang=en.
+          Language switch (Step 9): the same page in the other language.
+          bgPath / enPath come from SeoModelAdvice, e.g. /prices and /en/prices.
           #locale is the visitor's current language; the active one gets the "active" class.
         -->
         <div class="lang-switch">
-            <a href="?lang=bg" th:classappend="${#locale.language == 'bg'} ? 'active'">BG</a>
-            <a href="?lang=en" th:classappend="${#locale.language == 'en'} ? 'active'">EN</a>
+            <a th:href="@{${bgPath}}" hreflang="bg" th:classappend="${#locale.language == 'bg'} ? 'active'">BG</a>
+            <a th:href="@{${enPath}}" hreflang="en" th:classappend="${#locale.language == 'en'} ? 'active'">EN</a>
         </div>
 
         <a href="tel:+359882288221" class="btn btn-gold btn-small header-call" th:text="#{contact.call}">Обади се</a>
@@ -49,12 +49,12 @@
                 </svg>
             </summary>
             <div class="menu-panel">
-                <a th:href="@{/}" th:text="#{menu.home}">Начало</a>
-                <a th:href="@{/massages}" th:text="#{menu.massages}">Масажи</a>
-                <a th:href="@{/kinesitherapy}" th:text="#{menu.kinesitherapy}">Кинезитерапия</a>
-                <a th:href="@{/prices}" th:text="#{menu.prices}">Цени</a>
-                <a th:href="@{/about}" th:text="#{menu.about}">За мен</a>
-                <a th:href="@{/contact}" th:text="#{menu.contact}">Контакти</a>
+                <a th:href="@{${lp} + '/'}" th:text="#{menu.home}">Начало</a>
+                <a th:href="@{${lp} + '/massages'}" th:text="#{menu.massages}">Масажи</a>
+                <a th:href="@{${lp} + '/kinesitherapy'}" th:text="#{menu.kinesitherapy}">Кинезитерапия</a>
+                <a th:href="@{${lp} + '/prices'}" th:text="#{menu.prices}">Цени</a>
+                <a th:href="@{${lp} + '/about'}" th:text="#{menu.about}">За мен</a>
+                <a th:href="@{${lp} + '/contact'}" th:text="#{menu.contact}">Контакти</a>
                 <a href="tel:+359882288221" class="btn btn-gold" th:text="#{contact.callNumber}">Обади се: 0882 288 221</a>
             </div>
         </details>

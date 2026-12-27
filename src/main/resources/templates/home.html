@@ -69,7 +69,7 @@
                             <span th:text="${m.mainOptionLabel}">60 мин</span>
                             <strong th:text="${m.priceText}">€40</strong>
                         </div>
-                        <a class="link-arrow massage-more" th:href="@{'/massages#' + ${m.slug}}" th:text="#{massage.more}">Научи повече →</a>
+                        <a class="link-arrow massage-more" th:href="@{${lp} + '/massages#' + ${m.slug}}" th:text="#{massage.more}">Научи повече →</a>
                         <!-- WhatsApp opens with a ready message that names this massage.
                              #messages.msg(key, arg) fills {0} in the message with the massage name;
                              Thymeleaf URL-encodes the text parameter for us. -->
@@ -100,7 +100,7 @@
                     </div>
                 </div>
                 <div class="btn-row btn-row-center">
-                    <a th:href="@{/kinesitherapy}" class="btn btn-green" th:text="#{home.kin.more}">Научи повече</a>
+                    <a th:href="@{${lp} + '/kinesitherapy'}" class="btn btn-green" th:text="#{home.kin.more}">Научи повече</a>
                     <span class="muted" th:text="#{kin.priceNote}">Цена – по договаряне, според състоянието</span>
                 </div>
             </div>
@@ -148,7 +148,7 @@
                 <p th:text="#{prices.note1}">Всички масажи са с ароматни масла.</p>
                 <p th:text="#{prices.note2}">Предлагат се и във варианти от 90 и 120 мин.</p>
                 <p><span th:text="#{prices.outsideRuse}">Извън Русе:</span>
-                    <a th:href="@{/contact#village}" th:text="#{prices.checkVillage}">проверете вашето село</a></p>
+                    <a th:href="@{${lp} + '/contact#village'}" th:text="#{prices.checkVillage}">проверете вашето село</a></p>
             </div>
         </div>
     </section>
@@ -165,7 +165,7 @@
                     <li th:text="#{home.about.point1}">...</li>
                     <li th:text="#{home.about.point2}">...</li>
                 </ul>
-                <a th:href="@{/about}" class="link-arrow" th:text="#{home.about.more}">Повече за мен →</a>
+                <a th:href="@{${lp} + '/about'}" class="link-arrow" th:text="#{home.about.more}">Повече за мен →</a>
             </div>
         </div>
     </section>

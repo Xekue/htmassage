@@ -9,22 +9,24 @@
    - canonical + hreflang links: "this page exists in Bulgarian at X and in English at Y"
    - Open Graph tags: the preview (title, text, photo) when the link is shared on Facebook / Viber
    - JSON-LD structured data: tells Google this is a local business in Ruse, with phone and hours
-  baseUrl and currentPath come from SeoModelAdvice (added to every page automatically).
+  baseUrl, bgPath and enPath come from SeoModelAdvice (added to every page automatically).
 -->
 <head th:fragment="head(page)"
       th:with="title=#{${'seo.' + page + '.title'}},
                description=#{${'seo.' + page + '.description'}},
-               pageUrl=${baseUrl + currentPath},
-               enUrl=${baseUrl + currentPath + '?lang=en'}">
+               pageUrl=${baseUrl + bgPath},
+               enUrl=${baseUrl + enPath}">
     <meta charset="UTF-8">
     <!-- makes the page fit phone screens instead of showing a zoomed-out desktop page -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${title}">Healing Touch Русе</title>
     <meta name="description" th:content="${description}">
+    <!-- the 404 page must not appear in Google -->
+    <meta name="robots" content="noindex" th:if="${page == 'notFound'}">
     <link rel="icon" type="image/png" th:href="@{/images/logo.png}">
 
     <!--
-      Canonical = "the main address of this page" (so ?lang=bg and / are not counted as two pages).
+      Canonical = "the main address of this page", so Google never counts one page twice.
       hreflang = the same page in other languages. Bulgarian is the default (x-default).
     -->
     <link rel="canonical" th:href="${#locale.language == 'en'} ? ${enUrl} : ${pageUrl}">
